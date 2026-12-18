@@ -56,11 +56,11 @@ on:
 permissions: {}
 
 env:
-  # Pinned to an exact patch version, not a floating '1.22' minor: a new Go
+  # Pinned to an exact patch version, not a floating '1.27' minor: a new Go
   # patch release should never silently change what a future tagged release
   # is built with. Bump this deliberately, in its own reviewed commit, the
   # same discipline the project already applies to fixture/format changes.
-  GO_VERSION: '1.22.2'
+  GO_VERSION: '1.27.5'
 
 jobs:
   # Single validation point for the one user-controllable free-text input in

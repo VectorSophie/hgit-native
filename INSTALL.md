@@ -14,7 +14,7 @@ of truth for progress.
 | Windows | `choco install hgit-native`, or download `hgit.exe` from a [release](https://github.com/VectorSophie/hgit-native/releases) |
 | macOS | `brew install VectorSophie/hgit/hgit-native`, or download the `mac-amd64` (Intel) or `mac-arm64` (Apple Silicon) archive from a release |
 | Debian / Ubuntu | download the `linux-amd64` archive from a release (or use the Homebrew formula on Linux x86_64); `.deb`/apt not yet packaged |
-| Any | `go install github.com/VectorSophie/hgit-native/cmd/hgit@latest` (Go 1.22+) |
+| Any | `go install github.com/VectorSophie/hgit-native/cmd/hgit@latest` (Go 1.26+) |
 
 **The Chocolatey package name is `hgit-native`** (`hgit` was already taken by
 the original TempleOS project's own Chocolatey package); **the installed
@@ -48,7 +48,7 @@ version`, `hgit bundle create`, ...), matching the original TempleOS
 
 ## Building from source
 
-Needs Go 1.22 or newer and git.
+Needs Go 1.26 or newer and git.
 
 ```sh
 git clone --recurse-submodules https://github.com/VectorSophie/hgit-native.git

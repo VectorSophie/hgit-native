@@ -116,6 +116,11 @@ jobs:
             name: linux-amd64
             ext: ''
             archive: tar.gz
+          - goos: linux
+            goarch: arm64
+            name: linux-arm64
+            ext: ''
+            archive: tar.gz
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -246,6 +251,10 @@ jobs:
             bin: hgit
           - name: linux-amd64
             runs-on: ubuntu-latest
+            bin: hgit
+          # GitHub's hosted Arm64 Linux runner (free for public repositories).
+          - name: linux-arm64
+            runs-on: ubuntu-24.04-arm
             bin: hgit
     runs-on: ${{ matrix.runs-on }}
     permissions:

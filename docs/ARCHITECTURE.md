@@ -11,7 +11,8 @@ written in HolyC for TempleOS. Same commands, same on-disk format, no VM.
   a normal terminal. Built from source (`go build ./cmd/hgit`), a
   [GitHub release](https://github.com/VectorSophie/hgit-native/releases)
   with downloadable Windows/macOS/Linux binaries, or `choco install
-  hgit-native`. Homebrew and apt packages are still planned, not released.
+  hgit-native`, or `brew install VectorSophie/hgit/hgit-native`. An apt package
+  is still planned, not released.
 - **Is not:** a drop-in Git replacement. Repos are `.hgs` archives, not Git
   repos. There are no remotes; sharing is `export` / `import`. It cannot open
   Git repos or talk to GitHub. Git interop is a possible later phase, not v1.
@@ -20,8 +21,9 @@ written in HolyC for TempleOS. Same commands, same on-disk format, no VM.
 
 The two projects share a **contract**, and only the contract:
 
-- `contract/` is a git submodule pinned to a tag of the TempleOS repo
-  (currently `contract-1.8.9`). It provides `FORMAT.md` (the `.hgs` v4 format),
+- `contract/` is a git submodule pinned to a commit of the TempleOS repo
+  (first the tag `contract-1.8.9`; currently `63bffd9`, its 1.9.0 fixture
+  regen). It provides `FORMAT.md` (the `.hgs` v4 format),
   the ADRs and research, the HolyC source being ported, and `fixtures/`:
   repos and expected output produced on real TempleOS.
 - The TempleOS repo is feature-frozen but still owns the contract: format
@@ -42,7 +44,8 @@ tests/               conformance tests (see Testing)
 docs/                this file, porting notes, per-OS install and quirks
 ```
 
-A `packaging/` directory (Homebrew, Chocolatey, deb: ship the binary, no VM)
+`packaging/` holds the Chocolatey package (ships the binary, no VM); the
+Homebrew formula lives in the `VectorSophie/homebrew-hgit` tap. A deb package
 is planned and does not exist yet.
 
 `pkg/hgit` is a library on purpose. The CLI, a future TUI and a future GUI are

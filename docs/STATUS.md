@@ -1,7 +1,7 @@
 # hgit-native status
 
 Snapshot as of 2026-09-29. **The port is fully implemented, tested, and
-released as v1.9.0.** Every layer in [`ARCHITECTURE.md`](ARCHITECTURE.md#order)
+released (v1.9.0, then v1.9.1).** Every layer in [`ARCHITECTURE.md`](ARCHITECTURE.md#order)
 is built, `cmd/hgit` is a real command-line tool, the full command-line
 regression recorded against real TempleOS output passes end to end, and
 TempleOS itself has read a repository this port wrote.
@@ -21,8 +21,8 @@ Against ARCHITECTURE.md's "Done means" definition:
 
 ## Release and packaging
 
-[v1.9.0 on GitHub](https://github.com/VectorSophie/hgit-native/releases/tag/v1.9.0)
-carries pre-built Windows (amd64), macOS (amd64 and arm64) and Linux (amd64)
+[v1.9.1 on GitHub](https://github.com/VectorSophie/hgit-native/releases/tag/v1.9.1)
+(the latest release; v1.9.0 before it) carries pre-built Windows (amd64), macOS (amd64 and arm64) and Linux (amd64)
 archives. `.github/workflows/release.yml` builds them: a real per-platform
 smoke test on matching hardware (not just the cross-compile host), a
 Sigstore-backed build-provenance attestation, and deterministic archive
@@ -33,14 +33,18 @@ dry-run only; only a real `v*` tag push can ever publish a release.
 
 `choco install hgit-native` is approved on the Chocolatey community feed
 (package id `hgit-native`, distinct from `hgit`, already taken by the
-original TempleOS project's own package). No Homebrew formula or `.deb`/apt
-package exists yet.
+original TempleOS project's own package). Homebrew: `brew install
+VectorSophie/hgit/hgit-native` (macOS amd64/arm64, Linux amd64; it uses the
+release archives above and conflicts with the TempleOS `hgit` formula, which
+also installs `hgit`). No `.deb`/apt package exists yet.
 
 ## Done
 
 - Repository created; Go module initialised (`go.mod`, Go 1.22). Only
   external dependency: `golang.org/x/crypto`.
-- `contract/` submodule pinned to `contract-1.8.9` of the TempleOS hgit:
+- `contract/` submodule pinned to the TempleOS hgit's 1.9.0 fixture regen
+  (commit `63bffd9`; originally `contract-1.8.9`, whose fixtures live on as
+  `contract/fixtures-1.8.9/` for legacy-parity tests):
   format spec, ADRs and research, the HolyC source, and the golden-fixture
   repos and expected output produced on real TempleOS.
 - Timestamp epoch decided: [ADR N-0001](adr/N-0001-timestamp-epoch.md) (Unix
@@ -77,7 +81,7 @@ Layers and gates are defined in [`ARCHITECTURE.md`](ARCHITECTURE.md#order).
 | Fuzz testing of the byte-level parsers | done, no crashers found |
 | CI | workflow written; no recorded run yet |
 | Pillar C (TempleOS reads a native-written repository, manual) | done, passing |
-| Packaging (Homebrew, Chocolatey, deb) | not started |
+| Packaging (Homebrew, Chocolatey, deb) | Chocolatey and Homebrew done; deb not started |
 | TUI / GUI | not started |
 
 ## Known coverage gap
@@ -132,7 +136,8 @@ just HolyC source) into a TempleOS guest.
 ## Not done
 
 - **Packaging**: GitHub release and Chocolatey exist (see "Release and
-  packaging" above); no `.deb` and no Homebrew formula yet. Building from
+  packaging" above), and Homebrew via the `VectorSophie/hgit` tap; no `.deb`
+  yet. Building from
   source (`go build ./cmd/hgit`, [`INSTALL.md`](../INSTALL.md)) still works
   the same as always.
 - **A TUI or GUI.** `cmd/hgit` is the only interface; `internal/cli` is a
